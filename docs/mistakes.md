@@ -29,3 +29,18 @@
 - **What went wrong:** Passing undefined `WARN` passes `nil` as the log level instead of logging a warning.
 - **Do instead:** Use the framework's defined level `WARNING` (`FATAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG`, `VERBOSE`).
 - **Source:** [extension-aiSwapper#6 comment](https://github.com/UnofficialCrusaderPatch/extension-aiSwapper/issues/6#issuecomment-2466963348), `content/ucp/code/logging.lua:3–17@a67270a`.
+
+## Appending store entries instead of replacing them
+- **What went wrong:** A release PR added new recipe entries for 32 family plugins next to their old ones, so the store listed each of them two or more times.
+- **Do instead:** Replace the extension's entry (version and `github-sha`); keep one entry per extension.
+- **Source:** [UCP3-extensions-store#107](https://github.com/UnofficialCrusaderPatch/UCP3-extensions-store/pull/107) → [#111](https://github.com/UnofficialCrusaderPatch/UCP3-extensions-store/pull/111).
+
+## Leaving a family plugin ahead of its module
+- **What went wrong:** Family plugins already ahead of a 0.x module (AIC Tactics: Recommended 1.0.0 on AIC Tactics 0.0.36) kept versions that differ from their module.
+- **Do instead:** Raise the module to the plugin's version, so plugin and module match.
+- **Source:** `UCP3-extensions-store` `recipe.yml` on branch `3.0.8`; [UCP3-extensions-store#111](https://github.com/UnofficialCrusaderPatch/UCP3-extensions-store/pull/111).
+
+## Leaving dependents on `^0.x` after a 1.x jump
+- **What went wrong:** A module jumping from 0.x to 1.x leaves dependents that require `^0.x` unsatisfied.
+- **Do instead:** Update every dependent's range on the module in the same release.
+- **Source:** semver caret ranges: `^0.0.36` accepts only `0.0.36`; `^1.0.0` accepts `>=1.0.0 <2.0.0`.

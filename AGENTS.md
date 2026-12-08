@@ -206,7 +206,7 @@ Store-enforced rules:
 - Descriptions are linked from `raw.githubusercontent.com/<repo>/<sha>/[location/]locale/description-<lang>.md`; `en` also becomes the default. Missing languages are skipped.
 - Store capabilities are derived from the zip: `files` (has `resources/`), `code` (has `init.lua`), `configuration` (config.yml `config-sparse.modules|plugins` contains a `contents`), `options` (non-empty `options:` list).
 - Tags: `tags: [ai, maps]` → labels from `locale/<lang>.yml` keys `tags.<lowercase-id>`.
-- Families (base content + "applied" config variants): the root lists `family: [{name: <id>, root: true}]`, other members `family: [{name: <id>}]` (exact lowercase keys `name`/`root`; case-sensitive ids, distinct within a package even ignoring case). Each family needs exactly one root package (any of its versions may declare `root: true`) and ≥2 packages across the store. Labels: `family.<id>` and `family.<id>.configuration` in locale files. A family built on one module gives its plugins that module's version; each module bump raises them to the same version and their dependency to `^<version>` (a plugin already ahead keeps its version until the module passes it).
+- Families (base content + "applied" config variants): the root lists `family: [{name: <id>, root: true}]`, other members `family: [{name: <id>}]` (exact lowercase keys `name`/`root`; case-sensitive ids, distinct within a package even ignoring case). Each family needs exactly one root package (any of its versions may declare `root: true`) and ≥2 packages across the store. Labels: `family.<id>` and `family.<id>.configuration` in locale files. A family built on one module gives its plugins that module's version and their dependency `^<version>`; a plugin ahead of its module makes the module jump to the plugin's version (see [Versions and the Store](#versions-and-the-store)).
 
 Recipe entry (PR to the store repo, in `recipe.yml` under `extensions.list`):
 ```yaml
@@ -223,6 +223,11 @@ Recipe entry (PR to the store repo, in `recipe.yml` under `extensions.list`):
           # location: subfolder               # monorepo only
 ```
 Add a line to `docs/changelog/<branch>.md`. Release flow: tag/push your repo → PR recipe bump with new version + sha → maintainers build & sign.
+
+## Versions and the Store
+- A family plugin and its base module carry the same version. Each module bump raises its plugins to that version. A plugin ahead of its module (AIC Tactics: Recommended 1.0.0 on AIC Tactics 0.0.36) makes the module jump to the plugin's version. Update every dependent's range on that module in the same release: `^0.x` ranges do not accept `1.x`.
+- The store keeps one entry per extension. A release PR replaces that extension's recipe entry (version and `github-sha`) and never appends a second one. Exception: AI Ascension Balance, while the tournament pins its older version. Older versions belong in the GUI's version picker (planned), not in extra recipe entries.
+- A PR that changes a published package bumps its version itself. Later fixes on that open PR keep that version.
 
 ## Checklist
 1. Folder `<name>-<ver>`, matching `definition.yml` name/version/type, dependencies listed.
