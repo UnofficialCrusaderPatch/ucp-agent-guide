@@ -206,7 +206,7 @@ Store-enforced rules:
 - Descriptions are linked from `raw.githubusercontent.com/<repo>/<sha>/[location/]locale/description-<lang>.md`; `en` also becomes the default. Missing languages are skipped.
 - Store capabilities are derived from the zip: `files` (has `resources/`), `code` (has `init.lua`), `configuration` (config.yml `config-sparse.modules|plugins` contains a `contents`), `options` (non-empty `options:` list).
 - Tags: `tags: [ai, maps]` → labels from `locale/<lang>.yml` keys `tags.<lowercase-id>`.
-- Families (base content + "applied" config variants): the root lists `family: [{name: <id>, root: true}]`, other members `family: [{name: <id>}]` (exact lowercase keys `name`/`root`; case-sensitive ids, distinct within a package even ignoring case). Each family needs exactly one root package (any of its versions may declare `root: true`) and ≥2 packages across the store. Labels: `family.<id>` and `family.<id>.configuration` in locale files.
+- Families (base content + "applied" config variants): the root lists `family: [{name: <id>, root: true}]`, other members `family: [{name: <id>}]` (exact lowercase keys `name`/`root`; case-sensitive ids, distinct within a package even ignoring case). Each family needs exactly one root package (any of its versions may declare `root: true`) and ≥2 packages across the store. Labels: `family.<id>` and `family.<id>.configuration` in locale files. A family built on one module gives its plugins that module's version; each module bump raises them to the same version and their dependency to `^<version>` (a plugin already ahead keeps its version until the module passes it).
 
 Recipe entry (PR to the store repo, in `recipe.yml` under `extensions.list`):
 ```yaml
