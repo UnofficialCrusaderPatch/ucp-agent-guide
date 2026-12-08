@@ -225,7 +225,7 @@ Recipe entry (PR to the store repo, in `recipe.yml` under `extensions.list`):
 Add a line to `docs/changelog/<branch>.md`. Release flow: tag/push your repo → PR recipe bump with new version + sha → maintainers build & sign.
 
 ## Versions and the Store
-- A family plugin and its base module carry the same version. Each module bump raises its plugins to that version. A plugin ahead of its module (AIC Tactics: Recommended 1.0.0 on AIC Tactics 0.0.36) makes the module jump to the plugin's version. Update every dependent's range on that module in the same release: `^0.x` ranges do not accept `1.x`.
+- A family plugin and its base module carry the same version: a new family plugin starts at its module's version, never at 1.0.0 by default. Each module bump raises its plugins to that version. A plugin ahead of a module you own (AIC Tactics: Recommended 1.0.0 on AIC Tactics 0.0.36) makes the module jump to the plugin's version. A module someone else owns keeps its own version; a plugin already published ahead of it stays ahead and keeps counting up, because versions never go down. Update every dependent's range on that module in the same release: `^0.x` ranges do not accept `1.x`.
 - The store keeps one entry per extension. A release PR replaces that extension's recipe entry (version and `github-sha`) and never appends a second one. Exception: AI Ascension Balance, while the tournament pins its older version. Older versions belong in the GUI's version picker (planned), not in extra recipe entries.
 - A PR that changes a published package bumps its version itself. Later fixes on that open PR keep that version.
 

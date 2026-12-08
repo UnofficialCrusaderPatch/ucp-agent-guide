@@ -36,8 +36,8 @@
 - **Source:** [UCP3-extensions-store#107](https://github.com/UnofficialCrusaderPatch/UCP3-extensions-store/pull/107) → [#111](https://github.com/UnofficialCrusaderPatch/UCP3-extensions-store/pull/111).
 
 ## Leaving a family plugin ahead of its module
-- **What went wrong:** Family plugins already ahead of a 0.x module (AIC Tactics: Recommended 1.0.0 on AIC Tactics 0.0.36) kept versions that differ from their module.
-- **Do instead:** Raise the module to the plugin's version, so plugin and module match.
+- **What went wrong:** New family plugins were created at 1.0.0 on 0.x modules (AIC Tactics: Recommended 1.0.0 on AIC Tactics 0.0.36), so plugin and module versions differ.
+- **Do instead:** Start a new family plugin at its module's version. For a module you own that is already behind, raise it to the plugin's version. For a module someone else owns, leave both versions as they are; never lower a published version.
 - **Source:** `UCP3-extensions-store` `recipe.yml` on branch `3.0.8`; [UCP3-extensions-store#111](https://github.com/UnofficialCrusaderPatch/UCP3-extensions-store/pull/111).
 
 ## Leaving dependents on `^0.x` after a 1.x jump
